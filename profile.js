@@ -34,7 +34,7 @@ const profile = {
       ["LinkedIn", "Prachi Vishnoi", "", "https://www.linkedin.com/in/prachivishnoi27/"],
       ["GitHub", "prachivishnoi27", "", "https://github.com/prachivishnoi27"],
       ["LeetCode · Top 9%", "bmwee", "", "https://leetcode.com/u/bmwee/"],
-      ["Résumé", "View résumé", "", "https://drive.google.com/file/d/1Z57kR2TYqoaGGtLnhURc_g1L6_uqepsw/view?usp=sharing"]
+      ["Resume", "View resume", "", "https://drive.google.com/file/d/1Z57kR2TYqoaGGtLnhURc_g1L6_uqepsw/view?usp=sharing"]
     ] }
   ]
 };
