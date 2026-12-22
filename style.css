@@ -54,7 +54,7 @@ footer { text-align: right; }
 .row p { max-width: 66ch; margin-top: 5px; }
 .company { display: block; font-size: 18px; margin-top: 3px; }
 .tenure { display: block; margin-top: 4px; color: var(--muted, #595a60); font: 13px/1.5 monospace; }
-.experience-row > span { visibility: hidden; }
+.experience-row > span { padding-top: 0; }
 @media (max-width: 720px) {
   h1 { font-size: clamp(38px, 12vw, 78px); }
   h3 { font-size: 19px; }

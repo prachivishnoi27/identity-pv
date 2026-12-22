@@ -59,14 +59,17 @@ sections.forEach(({ id, title, nav, rows }, index) => {
   for (const [label, name, detail, url] of rows) {
     const row = add(section, url ? "a" : "div", "", url);
     row.className = "row" + (id === "work" ? " experience-row" : "");
-    add(row, "span", label);
+    const labelElement = add(row, "span", label);
+    const experience = id === "work" && detail ? detail.split(" — ") : [];
+    if (experience.length > 1) {
+      labelElement.textContent = "";
+      add(labelElement, "strong", experience.shift()).className = "company";
+      add(labelElement, "span", "◷ " + label).className = "tenure";
+    }
     const content = add(row, "div", "");
     add(content, "h3", name);
     if (detail) {
-      const experience = id === "work" ? detail.split(" — ") : [];
       if (experience.length > 1) {
-        add(content, "strong", experience.shift()).className = "company";
-        if (id === "work") add(content, "span", "◷ " + label).className = "tenure";
         add(content, "p", experience.join(" — "));
       } else add(content, "p", detail);
     }
