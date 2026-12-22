@@ -62,7 +62,13 @@ sections.forEach(({ id, title, nav, rows }, index) => {
     add(row, "span", label);
     const content = add(row, "div", "");
     add(content, "h3", name);
-    if (detail) add(content, "p", detail);
+    if (detail) {
+      const experience = id === "work" ? detail.split(" — ") : [];
+      if (experience.length > 1) {
+        add(content, "strong", experience.shift()).className = "company";
+        add(content, "p", experience.join(" — "));
+      } else add(content, "p", detail);
+    }
     if (url) add(row, "b", "↗");
   }
 });
