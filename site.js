@@ -20,7 +20,13 @@ systemTheme.addEventListener("change", event => {
 function add(parent, tag, text, href) {
   const element = document.createElement(tag);
   element.textContent = text;
-  if (href) element.href = href;
+  if (href) {
+    element.href = href;
+    if (!href.startsWith("#")) {
+      element.target = "_blank";
+      element.rel = "noopener noreferrer";
+    }
+  }
   parent.append(element);
   return element;
 }
@@ -35,8 +41,6 @@ const contacts = sections.find(section => section.id === "contact")?.rows ?? [];
 for (const [label, , , url] of contacts) {
   if (!url?.startsWith("https://")) continue;
   const link = add(select(".profiles"), "a", label, url);
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
   add(link, "span", " ↗").setAttribute("aria-hidden", "true");
 }
 const button = select(".button");
