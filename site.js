@@ -63,7 +63,19 @@ sections.forEach(({ id, title, nav, rows }, index) => {
     const experience = id === "work" && detail ? detail.split(" — ") : [];
     if (experience.length > 1) {
       labelElement.textContent = "";
-      add(labelElement, "strong", experience.shift()).className = "company";
+      const company = experience.shift();
+      const companyLine = add(labelElement, "strong", "");
+      companyLine.className = "company";
+      if (company.startsWith("Amazon")) {
+        const logo = document.createElement("img");
+        logo.className = "company-logo";
+        logo.src = "https://cdn.simpleicons.org/amazon/FF9900";
+        logo.alt = "Amazon logo";
+        companyLine.append(logo);
+      }
+      const [companyName, ...location] = company.split(" · ");
+      add(companyLine, "span", companyName);
+      if (location.length) add(companyLine, "small", " · " + location.join(" · "));
       add(labelElement, "span", "◷ " + label).className = "tenure";
     }
     const content = add(row, "div", "");
